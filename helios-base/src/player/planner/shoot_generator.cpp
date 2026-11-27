@@ -554,14 +554,14 @@ ShootGenerator::maybeGoalieCatch( const PlayerObject * goalie,
                        : n_turn + n_dash + 1 );
 
         int bonus_step = ( in_penalty_area
-                           ? bound( 0, goalie->posCount(), 5 )
+                           ? bound( 0, goalie->posCount(), 2 ) /* UFGD: chutar mais, antes 5 */
                            : bound( 0, goalie->posCount() - 1, 1 ) );
         if ( ! in_penalty_area )
         {
             bonus_step -= 1;
         }
 
-        if ( n_step <= cycle + bonus_step )
+        if ( n_step + 1 <= cycle + bonus_step ) /* UFGD: chutar mais */
         {
 #ifdef DEBUG_PRINT
             dlog.addText( Logger::SHOOT,
