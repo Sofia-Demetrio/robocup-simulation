@@ -1290,7 +1290,7 @@ StrictCheckPassGenerator::createPassCommon( const WorldModel & wm,
         }
         else
         {
-            if ( o_step <= step + ( kick_count - 1 ) )
+            if ( o_step <= step + ( kick_count - 1 ) + ( receive_point.x < 25.0 ? 2 : 0 ) ) /* UFGD: passe seguro */
             {
                 failed = true;
             }
