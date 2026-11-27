@@ -275,6 +275,12 @@ Bhv_GoalieBasicMove::getBasicDashPower( PlayerAgent * agent,
 
     const double my_inc = mytype.staminaIncMax() * wm.self().recovery();
 
+    // UFGD: goleiro sempre na velocidade maxima (ele quase nao cansa)
+    if ( wm.self().stamina() > ServerParam::i().staminaMax() * 0.4 )
+    {
+        return ServerParam::i().maxDashPower();
+    }
+
     if ( std::fabs( wm.self().pos().x - move_point.x ) > 3.0 )
     {
         return ServerParam::i().maxDashPower();

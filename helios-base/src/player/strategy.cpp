@@ -1123,6 +1123,12 @@ Strategy::get_normal_dash_power( const WorldModel & wm )
         dlog.addText( Logger::TEAM,
                       __FILE__": (get_normal_dash_power) recovering" );
     }
+    // UFGD: correr no maximo quando o adversario tem a bola ou ela esta no nosso campo
+    else if ( opp_min < std::min( self_min, mate_min )
+              || wm.ball().pos().x < 0.0 )
+    {
+        dash_power = ServerParam::i().maxDashPower();
+    }
     // exist kickable teammate
     else if ( wm.kickableTeammate()
               && wm.ball().distFromSelf() < 20.0 )
