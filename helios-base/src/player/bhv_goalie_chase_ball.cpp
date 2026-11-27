@@ -319,7 +319,7 @@ Bhv_GoalieChaseBall::is_ball_chase_situation( const PlayerAgent  * agent )
                           __FILE__": danger area. ball is very near." );
             return true;
         }
-        else if ( self_min > opp_min + 3
+        else if ( self_min > opp_min + 6 /* UFGD: goleiro agressivo, antes +3 */
                   && opp_min < 7 )
         {
             dlog.addText( Logger::TEAM,
@@ -371,7 +371,7 @@ Bhv_GoalieChaseBall::is_ball_chase_situation( const PlayerAgent  * agent )
         return false;
     }
 
-    if ( opp_min <= self_min - 2 )
+    if ( opp_min <= self_min - 5 ) /* UFGD: goleiro agressivo, antes -2 */
     {
         dlog.addText( Logger::TEAM,
                       __FILE__": opponent reach the ball faster than me" );
@@ -383,7 +383,7 @@ Bhv_GoalieChaseBall::is_ball_chase_situation( const PlayerAgent  * agent )
     double opp_min_dist = 10000.0;
     wm.getOpponentNearestTo( my_int_pos, 30, &opp_min_dist );
 
-    if ( opp_min_dist < my_dist_to_catch - 2.0 )
+    if ( opp_min_dist < my_dist_to_catch - 5.0 ) /* UFGD: goleiro agressivo, antes -2.0 */
     {
         dlog.addText( Logger::TEAM,
                       __FILE__": opponent is nearer than me. my_dist=%.2f  opp_dist=%.2f",
