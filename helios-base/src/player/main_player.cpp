@@ -25,6 +25,8 @@
 /////////////////////////////////////////////////////////////////////
 
 #ifdef HAVE_CONFIG_H
+#include <cstdio>
+#include <cstdlib>
 #include <config.h>
 #endif
 
@@ -108,6 +110,9 @@ main( int argc, char **argv )
               << std::flush;
 
     client->run( &agent );
+    // UFGD: sair direto quando o jogo acaba (evita Segmentation fault na limpeza de memoria)
+    std::fflush( nullptr );
+    std::_Exit( 0 );
 
     return EXIT_SUCCESS;
 }
