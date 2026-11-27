@@ -1221,11 +1221,13 @@ Bhv_PenaltyKick::doGoalieSlideChase( PlayerAgent* agent )
 
     AngleDeg angle = ( intersection - wm.self().pos() ).th();
     double dash_power = ServerParam::i().maxDashPower();
+    double dash_dir = 0.0;
     if ( ( angle - wm.self().body() ).abs() > 90.0 )
     {
-        dash_power = ServerParam::i().minDashPower();
+        // UFGD: min_dash_power = 0 no servidor novo -> dash para tras com direcao 180
+        dash_dir = 180.0;
     }
-    agent->doDash( dash_power );
+    agent->doDash( dash_power, dash_dir );
     agent->setNeckAction( new Neck_TurnToBall() );
     return true;
 }

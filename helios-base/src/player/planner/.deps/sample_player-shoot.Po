@@ -1,8 +1,8 @@
 planner/sample_player-shoot.o: planner/shoot.cpp \
  /usr/include/stdc-predef.h ../../config.h planner/shoot.h \
  planner/cooperative_action.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/vector_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/angle_deg.h \
+ /home/cissa/local/include/rcsc/geom/vector_2d.h \
+ /home/cissa/local/include/rcsc/geom/angle_deg.h \
  /usr/include/c++/11/functional \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -195,9 +195,8 @@ planner/sample_player-shoot.o: planner/shoot.cpp \
  /usr/include/c++/11/tr1/poly_hermite.tcc \
  /usr/include/c++/11/tr1/poly_laguerre.tcc \
  /usr/include/c++/11/tr1/riemann_zeta.tcc \
- /workspaces/robocup-simulation/installs/include/rcsc/game_time.h \
- /workspaces/robocup-simulation/installs/include/rcsc/types.h \
- /usr/include/c++/11/memory \
+ /home/cissa/local/include/rcsc/game_time.h \
+ /home/cissa/local/include/rcsc/types.h /usr/include/c++/11/memory \
  /usr/include/c++/11/bits/stl_raw_storage_iter.h \
  /usr/include/c++/11/bits/align.h /usr/include/c++/11/bit \
  /usr/include/c++/11/bits/unique_ptr.h \
@@ -215,8 +214,8 @@ planner/sample_player-shoot.o: planner/shoot.cpp \
 ../../config.h:
 planner/shoot.h:
 planner/cooperative_action.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/vector_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/angle_deg.h:
+/home/cissa/local/include/rcsc/geom/vector_2d.h:
+/home/cissa/local/include/rcsc/geom/angle_deg.h:
 /usr/include/c++/11/functional:
 /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:
 /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h:
@@ -453,8 +452,8 @@ planner/cooperative_action.h:
 /usr/include/c++/11/tr1/poly_hermite.tcc:
 /usr/include/c++/11/tr1/poly_laguerre.tcc:
 /usr/include/c++/11/tr1/riemann_zeta.tcc:
-/workspaces/robocup-simulation/installs/include/rcsc/game_time.h:
-/workspaces/robocup-simulation/installs/include/rcsc/types.h:
+/home/cissa/local/include/rcsc/game_time.h:
+/home/cissa/local/include/rcsc/types.h:
 /usr/include/c++/11/memory:
 /usr/include/c++/11/bits/stl_raw_storage_iter.h:
 /usr/include/c++/11/bits/align.h:

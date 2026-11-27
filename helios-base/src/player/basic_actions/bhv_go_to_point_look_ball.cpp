@@ -126,11 +126,12 @@ Bhv_GoToPointLookBall::execute( PlayerAgent * agent )
         else
         {
             // back dash
+            // UFGD: min_dash_power = 0 no servidor novo -> usar direcao 180
             double dash_power
                 = wm.self().getSafetyDashPower( wm.self().goalie()
-                                                ? -M_dash_power
-                                                : -M_dash_power * M_back_power_rate );
-            agent->doDash( dash_power );
+                                                ? M_dash_power
+                                                : M_dash_power * M_back_power_rate );
+            agent->doDash( std::fabs( dash_power ), 180.0 );
             agent->setNeckAction( new Neck_TurnToBall() );
         }
     }

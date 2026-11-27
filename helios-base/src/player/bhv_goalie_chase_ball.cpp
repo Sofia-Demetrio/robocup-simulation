@@ -247,30 +247,15 @@ Bhv_GoalieChaseBall::doGoToCatchPoint( PlayerAgent * agent,
     // back dash
     else if ( rel_angle.abs() > 180.0 - angle_buf )
     {
-        dash_power = SP.minDashPower();
-
-        double required_stamina = ( SP.minDashPower() < 0.0
-                                    ? SP.minDashPower() * -2.0
-                                    : SP.minDashPower() );
-        if ( wm.self().stamina() + wm.self().playerType().extraStamina()
-             < required_stamina )
-        {
-            dash_power = wm.self().stamina() + wm.self().playerType().extraStamina();
-            if ( SP.minDashPower() < 0.0 )
-            {
-                dash_power *= -0.5;
-                if ( dash_power < SP.minDashPower() )
-                {
-                    dash_power = SP.minDashPower();
-                }
-            }
-        }
+        // UFGD: min_dash_power = 0 no servidor novo -> dash para tras com direcao 180
+        dash_power = std::min( wm.self().stamina() + wm.self().playerType().extraStamina(),
+                               SP.maxDashPower() );
 
         dlog.addText( Logger::TEAM,
-                      __FILE__": back dash. power=%.1f",
+                      __FILE__": back dash. power=%.1f dir=180",
                       dash_power );
         agent->debugClient().addMessage( "GoToCatch:Back" );
-        agent->doDash( dash_power );
+        agent->doDash( dash_power, 180.0 );
     }
     // forward dash turn
     else if ( rel_angle.abs() < 90.0 )
@@ -351,8 +336,8 @@ Bhv_GoalieChaseBall::is_ball_chase_situation( const PlayerAgent  * agent )
 
     ////////////////////////////////////////////////////////////////////////
     // check shoot moving
-    if ( is_ball_shoot_moving( agent )
-         && self_min < opp_min )
+    // UFGD: goleiro reage ao chute (antes so ia se chegasse antes do adversario)
+    if ( is_ball_shoot_moving( agent ) )
     {
         dlog.addText( Logger::TEAM,
                       __FILE__": shoot moving. chase ball" );
@@ -469,8 +454,8 @@ Bhv_GoalieChaseBall::is_ball_shoot_moving( const PlayerAgent * agent )
     if ( std::fabs( ball_line.b() ) > 0.1
          && std::fabs( intersection_y ) < SP.goalHalfWidth() + 2.0 )
     {
-        if ( wm.ball().pos().x < -40.0
-             && wm.ball().pos().absY() < 15.0 )
+        if ( wm.ball().pos().x < -34.5 // UFGD: antes -40
+             && wm.ball().pos().absY() < 20.0 ) // UFGD: antes 15
         {
             const Vector2D end_point
                 = wm.ball().pos()

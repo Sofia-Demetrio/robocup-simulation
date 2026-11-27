@@ -1,11 +1,11 @@
 sample_coach-sample_coach.o: sample_coach.cpp /usr/include/stdc-predef.h \
  ../../config.h sample_coach.h \
- /workspaces/robocup-simulation/installs/include/rcsc/coach/coach_agent.h \
- /workspaces/robocup-simulation/installs/include/rcsc/coach/coach_world_model.h \
- /workspaces/robocup-simulation/installs/include/rcsc/coach/coach_world_state.h \
- /workspaces/robocup-simulation/installs/include/rcsc/coach/coach_ball_object.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/vector_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/angle_deg.h \
+ /home/cissa/local/include/rcsc/coach/coach_agent.h \
+ /home/cissa/local/include/rcsc/coach/coach_world_model.h \
+ /home/cissa/local/include/rcsc/coach/coach_world_state.h \
+ /home/cissa/local/include/rcsc/coach/coach_ball_object.h \
+ /home/cissa/local/include/rcsc/geom/vector_2d.h \
+ /home/cissa/local/include/rcsc/geom/angle_deg.h \
  /usr/include/c++/11/functional \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -198,14 +198,16 @@ sample_coach-sample_coach.o: sample_coach.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/11/tr1/poly_hermite.tcc \
  /usr/include/c++/11/tr1/poly_laguerre.tcc \
  /usr/include/c++/11/tr1/riemann_zeta.tcc \
- /workspaces/robocup-simulation/installs/include/rcsc/types.h \
- /workspaces/robocup-simulation/installs/include/rcsc/coach/coach_player_object.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/stamina_model.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/player_type.h \
- /workspaces/robocup-simulation/installs/include/rcsc/soccer_math.h \
- /workspaces/robocup-simulation/installs/include/rcsc/game_time.h \
- /workspaces/robocup-simulation/installs/include/rcsc/game_mode.h \
- /usr/include/c++/11/memory \
+ /home/cissa/local/include/rcsc/types.h \
+ /home/cissa/local/include/rcsc/coach/coach_player_object.h \
+ /home/cissa/local/include/rcsc/common/stamina_model.h \
+ /home/cissa/local/include/rcsc/common/player_type.h \
+ /home/cissa/local/include/rcsc/soccer_math.h \
+ /usr/include/c++/11/algorithm \
+ /usr/include/c++/11/pstl/glue_algorithm_defs.h \
+ /usr/include/c++/11/pstl/execution_defs.h \
+ /home/cissa/local/include/rcsc/game_time.h \
+ /home/cissa/local/include/rcsc/game_mode.h /usr/include/c++/11/memory \
  /usr/include/c++/11/bits/stl_raw_storage_iter.h \
  /usr/include/c++/11/bits/align.h /usr/include/c++/11/bit \
  /usr/include/c++/11/bits/unique_ptr.h \
@@ -217,62 +219,59 @@ sample_coach-sample_coach.o: sample_coach.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/11/bits/atomic_base.h \
  /usr/include/c++/11/bits/atomic_lockfree_defines.h \
  /usr/include/c++/11/backward/auto_ptr.h \
- /usr/include/c++/11/pstl/glue_memory_defs.h \
- /usr/include/c++/11/pstl/execution_defs.h /usr/include/c++/11/list \
+ /usr/include/c++/11/pstl/glue_memory_defs.h /usr/include/c++/11/list \
  /usr/include/c++/11/bits/stl_list.h /usr/include/c++/11/bits/list.tcc \
  /usr/include/c++/11/map /usr/include/c++/11/bits/stl_tree.h \
  /usr/include/c++/11/bits/stl_map.h \
  /usr/include/c++/11/bits/stl_multimap.h \
- /workspaces/robocup-simulation/installs/include/rcsc/coach/player_type_analyzer.h \
- /workspaces/robocup-simulation/installs/include/rcsc/clang/types.h \
- /workspaces/robocup-simulation/installs/include/rcsc/coach/coach_debug_client.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/segment_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/line_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/triangle_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/region_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/rect_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/size_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/circle_2d.h \
+ /home/cissa/local/include/rcsc/coach/player_type_analyzer.h \
+ /home/cissa/local/include/rcsc/clang/types.h \
+ /home/cissa/local/include/rcsc/coach/coach_debug_client.h \
+ /home/cissa/local/include/rcsc/geom/segment_2d.h \
+ /home/cissa/local/include/rcsc/geom/line_2d.h \
+ /home/cissa/local/include/rcsc/geom/triangle_2d.h \
+ /home/cissa/local/include/rcsc/geom/region_2d.h \
+ /home/cissa/local/include/rcsc/geom/rect_2d.h \
+ /home/cissa/local/include/rcsc/geom/size_2d.h \
+ /home/cissa/local/include/rcsc/geom/circle_2d.h \
  /usr/include/c++/11/fstream /usr/include/c++/11/bits/codecvt.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/basic_file.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++io.h \
  /usr/include/c++/11/bits/fstream.tcc \
- /workspaces/robocup-simulation/installs/include/rcsc/coach/coach_config.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/freeform_message.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/soccer_agent.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/team_graphic.h \
+ /home/cissa/local/include/rcsc/coach/coach_config.h \
+ /home/cissa/local/include/rcsc/common/freeform_message.h \
+ /home/cissa/local/include/rcsc/common/soccer_agent.h \
+ /home/cissa/local/include/rcsc/common/team_graphic.h \
  /usr/include/c++/11/set /usr/include/c++/11/bits/stl_set.h \
  /usr/include/c++/11/bits/stl_multiset.h sample_freeform_message.h \
- /workspaces/robocup-simulation/installs/include/rcsc/coach/coach_command.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/abstract_client.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/logger.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/sector_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/player_param.h \
- /workspaces/robocup-simulation/installs/include/rcsc/rcg/types.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/server_param.h \
- /workspaces/robocup-simulation/installs/include/rcsc/math_util.h \
- /usr/include/c++/11/algorithm \
- /usr/include/c++/11/pstl/glue_algorithm_defs.h \
- /workspaces/robocup-simulation/installs/include/rcsc/common/audio_memory.h \
+ /home/cissa/local/include/rcsc/coach/coach_command.h \
+ /home/cissa/local/include/rcsc/common/abstract_client.h \
+ /home/cissa/local/include/rcsc/common/logger.h \
+ /home/cissa/local/include/rcsc/geom/sector_2d.h \
+ /home/cissa/local/include/rcsc/common/player_param.h \
+ /home/cissa/local/include/rcsc/rcg/types.h \
+ /home/cissa/local/include/rcsc/common/server_param.h \
+ /home/cissa/local/include/rcsc/math_util.h \
+ /home/cissa/local/include/rcsc/common/audio_memory.h \
  /usr/include/c++/11/deque /usr/include/c++/11/bits/stl_deque.h \
  /usr/include/c++/11/bits/deque.tcc \
- /workspaces/robocup-simulation/installs/include/rcsc/common/say_message_parser.h \
- /workspaces/robocup-simulation/installs/include/rcsc/param/param_map.h \
+ /home/cissa/local/include/rcsc/common/say_message_parser.h \
+ /home/cissa/local/include/rcsc/param/param_map.h \
  /usr/include/c++/11/variant /usr/include/c++/11/bits/parse_numbers.h \
  /usr/include/c++/11/cassert /usr/include/assert.h \
- /workspaces/robocup-simulation/installs/include/rcsc/param/cmd_line_parser.h \
- /workspaces/robocup-simulation/installs/include/rcsc/param/param_parser.h \
+ /home/cissa/local/include/rcsc/param/cmd_line_parser.h \
+ /home/cissa/local/include/rcsc/param/param_parser.h \
  /usr/include/c++/11/sstream /usr/include/c++/11/bits/sstream.tcc \
  ../../src/team_logo.xpm
 /usr/include/stdc-predef.h:
 ../../config.h:
 sample_coach.h:
-/workspaces/robocup-simulation/installs/include/rcsc/coach/coach_agent.h:
-/workspaces/robocup-simulation/installs/include/rcsc/coach/coach_world_model.h:
-/workspaces/robocup-simulation/installs/include/rcsc/coach/coach_world_state.h:
-/workspaces/robocup-simulation/installs/include/rcsc/coach/coach_ball_object.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/vector_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/angle_deg.h:
+/home/cissa/local/include/rcsc/coach/coach_agent.h:
+/home/cissa/local/include/rcsc/coach/coach_world_model.h:
+/home/cissa/local/include/rcsc/coach/coach_world_state.h:
+/home/cissa/local/include/rcsc/coach/coach_ball_object.h:
+/home/cissa/local/include/rcsc/geom/vector_2d.h:
+/home/cissa/local/include/rcsc/geom/angle_deg.h:
 /usr/include/c++/11/functional:
 /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:
 /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h:
@@ -509,13 +508,16 @@ sample_coach.h:
 /usr/include/c++/11/tr1/poly_hermite.tcc:
 /usr/include/c++/11/tr1/poly_laguerre.tcc:
 /usr/include/c++/11/tr1/riemann_zeta.tcc:
-/workspaces/robocup-simulation/installs/include/rcsc/types.h:
-/workspaces/robocup-simulation/installs/include/rcsc/coach/coach_player_object.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/stamina_model.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/player_type.h:
-/workspaces/robocup-simulation/installs/include/rcsc/soccer_math.h:
-/workspaces/robocup-simulation/installs/include/rcsc/game_time.h:
-/workspaces/robocup-simulation/installs/include/rcsc/game_mode.h:
+/home/cissa/local/include/rcsc/types.h:
+/home/cissa/local/include/rcsc/coach/coach_player_object.h:
+/home/cissa/local/include/rcsc/common/stamina_model.h:
+/home/cissa/local/include/rcsc/common/player_type.h:
+/home/cissa/local/include/rcsc/soccer_math.h:
+/usr/include/c++/11/algorithm:
+/usr/include/c++/11/pstl/glue_algorithm_defs.h:
+/usr/include/c++/11/pstl/execution_defs.h:
+/home/cissa/local/include/rcsc/game_time.h:
+/home/cissa/local/include/rcsc/game_mode.h:
 /usr/include/c++/11/memory:
 /usr/include/c++/11/bits/stl_raw_storage_iter.h:
 /usr/include/c++/11/bits/align.h:
@@ -530,7 +532,6 @@ sample_coach.h:
 /usr/include/c++/11/bits/atomic_lockfree_defines.h:
 /usr/include/c++/11/backward/auto_ptr.h:
 /usr/include/c++/11/pstl/glue_memory_defs.h:
-/usr/include/c++/11/pstl/execution_defs.h:
 /usr/include/c++/11/list:
 /usr/include/c++/11/bits/stl_list.h:
 /usr/include/c++/11/bits/list.tcc:
@@ -538,51 +539,49 @@ sample_coach.h:
 /usr/include/c++/11/bits/stl_tree.h:
 /usr/include/c++/11/bits/stl_map.h:
 /usr/include/c++/11/bits/stl_multimap.h:
-/workspaces/robocup-simulation/installs/include/rcsc/coach/player_type_analyzer.h:
-/workspaces/robocup-simulation/installs/include/rcsc/clang/types.h:
-/workspaces/robocup-simulation/installs/include/rcsc/coach/coach_debug_client.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/segment_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/line_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/triangle_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/region_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/rect_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/size_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/circle_2d.h:
+/home/cissa/local/include/rcsc/coach/player_type_analyzer.h:
+/home/cissa/local/include/rcsc/clang/types.h:
+/home/cissa/local/include/rcsc/coach/coach_debug_client.h:
+/home/cissa/local/include/rcsc/geom/segment_2d.h:
+/home/cissa/local/include/rcsc/geom/line_2d.h:
+/home/cissa/local/include/rcsc/geom/triangle_2d.h:
+/home/cissa/local/include/rcsc/geom/region_2d.h:
+/home/cissa/local/include/rcsc/geom/rect_2d.h:
+/home/cissa/local/include/rcsc/geom/size_2d.h:
+/home/cissa/local/include/rcsc/geom/circle_2d.h:
 /usr/include/c++/11/fstream:
 /usr/include/c++/11/bits/codecvt.h:
 /usr/include/x86_64-linux-gnu/c++/11/bits/basic_file.h:
 /usr/include/x86_64-linux-gnu/c++/11/bits/c++io.h:
 /usr/include/c++/11/bits/fstream.tcc:
-/workspaces/robocup-simulation/installs/include/rcsc/coach/coach_config.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/freeform_message.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/soccer_agent.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/team_graphic.h:
+/home/cissa/local/include/rcsc/coach/coach_config.h:
+/home/cissa/local/include/rcsc/common/freeform_message.h:
+/home/cissa/local/include/rcsc/common/soccer_agent.h:
+/home/cissa/local/include/rcsc/common/team_graphic.h:
 /usr/include/c++/11/set:
 /usr/include/c++/11/bits/stl_set.h:
 /usr/include/c++/11/bits/stl_multiset.h:
 sample_freeform_message.h:
-/workspaces/robocup-simulation/installs/include/rcsc/coach/coach_command.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/abstract_client.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/logger.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/sector_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/player_param.h:
-/workspaces/robocup-simulation/installs/include/rcsc/rcg/types.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/server_param.h:
-/workspaces/robocup-simulation/installs/include/rcsc/math_util.h:
-/usr/include/c++/11/algorithm:
-/usr/include/c++/11/pstl/glue_algorithm_defs.h:
-/workspaces/robocup-simulation/installs/include/rcsc/common/audio_memory.h:
+/home/cissa/local/include/rcsc/coach/coach_command.h:
+/home/cissa/local/include/rcsc/common/abstract_client.h:
+/home/cissa/local/include/rcsc/common/logger.h:
+/home/cissa/local/include/rcsc/geom/sector_2d.h:
+/home/cissa/local/include/rcsc/common/player_param.h:
+/home/cissa/local/include/rcsc/rcg/types.h:
+/home/cissa/local/include/rcsc/common/server_param.h:
+/home/cissa/local/include/rcsc/math_util.h:
+/home/cissa/local/include/rcsc/common/audio_memory.h:
 /usr/include/c++/11/deque:
 /usr/include/c++/11/bits/stl_deque.h:
 /usr/include/c++/11/bits/deque.tcc:
-/workspaces/robocup-simulation/installs/include/rcsc/common/say_message_parser.h:
-/workspaces/robocup-simulation/installs/include/rcsc/param/param_map.h:
+/home/cissa/local/include/rcsc/common/say_message_parser.h:
+/home/cissa/local/include/rcsc/param/param_map.h:
 /usr/include/c++/11/variant:
 /usr/include/c++/11/bits/parse_numbers.h:
 /usr/include/c++/11/cassert:
 /usr/include/assert.h:
-/workspaces/robocup-simulation/installs/include/rcsc/param/cmd_line_parser.h:
-/workspaces/robocup-simulation/installs/include/rcsc/param/param_parser.h:
+/home/cissa/local/include/rcsc/param/cmd_line_parser.h:
+/home/cissa/local/include/rcsc/param/param_parser.h:
 /usr/include/c++/11/sstream:
 /usr/include/c++/11/bits/sstream.tcc:
 ../../src/team_logo.xpm:

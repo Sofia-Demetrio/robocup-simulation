@@ -1,8 +1,8 @@
 planner/sample_player-dribble.o: planner/dribble.cpp \
  /usr/include/stdc-predef.h ../../config.h planner/dribble.h \
  planner/cooperative_action.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/vector_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/angle_deg.h \
+ /home/cissa/local/include/rcsc/geom/vector_2d.h \
+ /home/cissa/local/include/rcsc/geom/angle_deg.h \
  /usr/include/c++/11/functional \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -195,9 +195,8 @@ planner/sample_player-dribble.o: planner/dribble.cpp \
  /usr/include/c++/11/tr1/poly_hermite.tcc \
  /usr/include/c++/11/tr1/poly_laguerre.tcc \
  /usr/include/c++/11/tr1/riemann_zeta.tcc \
- /workspaces/robocup-simulation/installs/include/rcsc/game_time.h \
- /workspaces/robocup-simulation/installs/include/rcsc/types.h \
- /usr/include/c++/11/memory \
+ /home/cissa/local/include/rcsc/game_time.h \
+ /home/cissa/local/include/rcsc/types.h /usr/include/c++/11/memory \
  /usr/include/c++/11/bits/stl_raw_storage_iter.h \
  /usr/include/c++/11/bits/align.h /usr/include/c++/11/bit \
  /usr/include/c++/11/bits/unique_ptr.h \
@@ -266,18 +265,18 @@ planner/sample_player-dribble.o: planner/dribble.cpp \
  /usr/include/boost/smart_ptr/detail/operator_bool.hpp \
  /usr/include/boost/smart_ptr/detail/local_sp_deleter.hpp \
  /usr/include/boost/smart_ptr/detail/local_counted_base.hpp \
- /workspaces/robocup-simulation/installs/include/rcsc/common/server_param.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/rect_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/region_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/size_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/geom/line_2d.h \
- /workspaces/robocup-simulation/installs/include/rcsc/math_util.h
+ /home/cissa/local/include/rcsc/common/server_param.h \
+ /home/cissa/local/include/rcsc/geom/rect_2d.h \
+ /home/cissa/local/include/rcsc/geom/region_2d.h \
+ /home/cissa/local/include/rcsc/geom/size_2d.h \
+ /home/cissa/local/include/rcsc/geom/line_2d.h \
+ /home/cissa/local/include/rcsc/math_util.h
 /usr/include/stdc-predef.h:
 ../../config.h:
 planner/dribble.h:
 planner/cooperative_action.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/vector_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/angle_deg.h:
+/home/cissa/local/include/rcsc/geom/vector_2d.h:
+/home/cissa/local/include/rcsc/geom/angle_deg.h:
 /usr/include/c++/11/functional:
 /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:
 /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h:
@@ -514,8 +513,8 @@ planner/cooperative_action.h:
 /usr/include/c++/11/tr1/poly_hermite.tcc:
 /usr/include/c++/11/tr1/poly_laguerre.tcc:
 /usr/include/c++/11/tr1/riemann_zeta.tcc:
-/workspaces/robocup-simulation/installs/include/rcsc/game_time.h:
-/workspaces/robocup-simulation/installs/include/rcsc/types.h:
+/home/cissa/local/include/rcsc/game_time.h:
+/home/cissa/local/include/rcsc/types.h:
 /usr/include/c++/11/memory:
 /usr/include/c++/11/bits/stl_raw_storage_iter.h:
 /usr/include/c++/11/bits/align.h:
@@ -590,9 +589,9 @@ planner/cooperative_action.h:
 /usr/include/boost/smart_ptr/detail/operator_bool.hpp:
 /usr/include/boost/smart_ptr/detail/local_sp_deleter.hpp:
 /usr/include/boost/smart_ptr/detail/local_counted_base.hpp:
-/workspaces/robocup-simulation/installs/include/rcsc/common/server_param.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/rect_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/region_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/size_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/geom/line_2d.h:
-/workspaces/robocup-simulation/installs/include/rcsc/math_util.h:
+/home/cissa/local/include/rcsc/common/server_param.h:
+/home/cissa/local/include/rcsc/geom/rect_2d.h:
+/home/cissa/local/include/rcsc/geom/region_2d.h:
+/home/cissa/local/include/rcsc/geom/size_2d.h:
+/home/cissa/local/include/rcsc/geom/line_2d.h:
+/home/cissa/local/include/rcsc/math_util.h:
