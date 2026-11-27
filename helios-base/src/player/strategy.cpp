@@ -618,6 +618,26 @@ Strategy::updatePosition( const WorldModel & wm )
         }
     }
 
+    // UFGD: defesa compacta (estilo Titas) quando o adversario vai chegar antes na bola:
+    // o time recua e se aproxima do lado onde a bola esta.
+    if ( wm.gameMode().type() == GameMode::PlayOn )
+    {
+        const double UFGD_RECUO = 8.0;      // metros que o time recua
+        const double UFGD_APROXIMA = 0.25;  // 0 = nao muda, 1 = todos na linha da bola
+        const int opp_step = wm.interceptTable().opponentStep();
+        const int our_step = std::min( wm.interceptTable().teammateStep(),
+                                       wm.interceptTable().selfStep() );
+        if ( opp_step < our_step )
+        {
+            for ( int unum = 2; unum <= 11; ++unum )
+            {
+                Vector2D & p = M_positions[unum-1];
+                p.x = std::max( -45.0, p.x - UFGD_RECUO );
+                p.y += ( ball_pos.y - p.y ) * UFGD_APROXIMA;
+            }
+        }
+    }
+
     M_position_types.clear();
     for ( int unum = 1; unum <= 11; ++unum )
     {
