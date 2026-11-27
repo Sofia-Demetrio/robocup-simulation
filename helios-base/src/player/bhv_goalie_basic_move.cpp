@@ -239,29 +239,26 @@ Bhv_GoalieBasicMove::getTargetPoint( PlayerAgent * agent )
             ball_point.x = base_point.x + 0.1;
         }
 
-        // UFGD: goleiro sai mais do gol (antes: sempre em -49.8)
-        const double ball_dist
-            = ball_point.dist( Vector2D( - ServerParam::i().pitchHalfLength(), 0.0 ) );
-        double move_x = -48.0; // bola perto: 4,5 m a frente da linha
-        if ( ball_dist > 20.0 )
+        // UFGD: goleiro na bissetriz (na linha entre a bola e o centro do gol).
+        // Antes ele se alinhava com a trave mais perto da bola e deixava o outro canto aberto.
+        const Vector2D goal_c( - ServerParam::i().pitchHalfLength(), 0.0 );
+        Vector2D to_ball = ball_point - goal_c;
+        const double ball_dist = to_ball.r();
+        const double dist_from_goal = std::min( 5.0, std::max( 1.5, ball_dist * 0.35 ) );
+        Vector2D target = goal_c + to_ball.setLengthVector( dist_from_goal );
+        if ( target.x < - ServerParam::i().pitchHalfLength() + 1.0 )
         {
-            // bola longe: sai aos poucos, ate 8,5 m a frente da linha
-            move_x = -48.0 + std::min( 1.0, ( ball_dist - 20.0 ) / 25.0 ) * 4.0;
+            target.x = - ServerParam::i().pitchHalfLength() + 1.0;
         }
-
-        Line2D ball_line( ball_point, base_point );
-        double move_y = ball_line.getY( move_x );
-
-        if ( move_y > ServerParam::i().goalHalfWidth() - y_buf )
+        if ( target.y > ServerParam::i().goalHalfWidth() - y_buf )
         {
-            move_y = ServerParam::i().goalHalfWidth() - y_buf;
+            target.y = ServerParam::i().goalHalfWidth() - y_buf;
         }
-        if ( move_y < - ServerParam::i().goalHalfWidth() + y_buf )
+        if ( target.y < - ServerParam::i().goalHalfWidth() + y_buf )
         {
-            move_y = - ServerParam::i().goalHalfWidth() + y_buf;
+            target.y = - ServerParam::i().goalHalfWidth() + y_buf;
         }
-
-        return Vector2D( move_x, move_y );
+        return target;
     }
 }
 
