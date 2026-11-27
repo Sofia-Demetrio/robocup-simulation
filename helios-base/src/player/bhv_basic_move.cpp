@@ -90,8 +90,38 @@ Bhv_BasicMove::execute( PlayerAgent * agent )
         return true;
     }
 
-    const Vector2D target_point = Strategy::i().getPosition( wm.self().unum() );
+    Vector2D target_point = Strategy::i().getPosition( wm.self().unum() );
     const double dash_power = Strategy::get_normal_dash_power( wm );
+
+    // UFGD: cobertura na defesa
+    // Quando a bola esta perto do nosso gol e o adversario chega nela antes,
+    // o jogador de linha MAIS PERTO da bola fica ENTRE a bola e o nosso gol
+    // (2,5 m na frente da bola, do lado do gol), em vez de voltar para a posicao da formacao.
+    // Ele so faz isso se esse ponto nao for longe da posicao dele (nao abre buraco).
+    if ( ! wm.kickableTeammate()
+         && wm.ball().pos().x < -17.5          // bola no nosso terco defensivo
+         && opp_min <= mate_min )              // adversario chega antes na bola
+    {
+        int mais_perto = 0;
+        for ( const PlayerObject * t : wm.teammatesFromBall() )
+        {
+            if ( t->goalie() ) continue;
+            if ( t->distFromBall() < wm.self().distFromBall() ) ++mais_perto;
+        }
+
+        const Vector2D bola = wm.ball().pos() + wm.ball().vel();
+        const Vector2D nosso_gol( -52.5, 0.0 );
+        const Vector2D cobertura = bola + ( nosso_gol - bola ).setLengthVector( 2.5 );
+
+        if ( mais_perto == 0                              // sou o mais perto da bola
+             && cobertura.dist( target_point ) < 12.0 )   // perto da minha posicao normal
+        {
+            dlog.addText( Logger::TEAM,
+                          __FILE__": UFGD cobertura (%.1f %.1f)",
+                          cobertura.x, cobertura.y );
+            target_point = cobertura;
+        }
+    }
 
     double dist_thr = wm.ball().distFromSelf() * 0.1;
     if ( dist_thr < 1.0 ) dist_thr = 1.0;

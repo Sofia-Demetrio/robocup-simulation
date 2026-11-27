@@ -239,8 +239,18 @@ Bhv_GoalieBasicMove::getTargetPoint( PlayerAgent * agent )
             ball_point.x = base_point.x + 0.1;
         }
 
+        // UFGD: goleiro sai mais do gol (antes: sempre em -49.8)
+        const double ball_dist
+            = ball_point.dist( Vector2D( - ServerParam::i().pitchHalfLength(), 0.0 ) );
+        double move_x = -48.0; // bola perto: 4,5 m a frente da linha
+        if ( ball_dist > 20.0 )
+        {
+            // bola longe: sai aos poucos, ate 8,5 m a frente da linha
+            move_x = -48.0 + std::min( 1.0, ( ball_dist - 20.0 ) / 25.0 ) * 4.0;
+        }
+
         Line2D ball_line( ball_point, base_point );
-        double move_y = ball_line.getY( base_move_x );
+        double move_y = ball_line.getY( move_x );
 
         if ( move_y > ServerParam::i().goalHalfWidth() - y_buf )
         {
@@ -251,7 +261,7 @@ Bhv_GoalieBasicMove::getTargetPoint( PlayerAgent * agent )
             move_y = - ServerParam::i().goalHalfWidth() + y_buf;
         }
 
-        return Vector2D( base_move_x, move_y );
+        return Vector2D( move_x, move_y );
     }
 }
 
@@ -684,30 +694,34 @@ Bhv_GoalieBasicMove::doGoToMovePoint( PlayerAgent * agent,
             dash_power = required_power;
         }
 
+        // UFGD: no rcssserver 18+ o min_dash_power e 0, entao "dash negativo"
+        // vira dash 0 e o goleiro fica parado. Para andar para tras usamos
+        // dash positivo com direcao 180 (dash omnidirecional).
+        double dash_dir = 0.0;
         if ( move_point.y > wm.self().pos().y )
         {
             if ( wm.self().body().degree() < 0.0 )
             {
-                dash_power *= -1.0;
+                dash_dir = 180.0;
             }
         }
         else
         {
             if ( wm.self().body().degree() > 0.0 )
             {
-                dash_power *= -1.0;
+                dash_dir = 180.0;
             }
         }
 
-        dash_power = ServerParam::i().normalizeDashPower( dash_power );
+        dash_power = ServerParam::i().normalizeDashPower( std::fabs( dash_power ) );
 
         dlog.addText( Logger::TEAM,
-                      __FILE__": doGoToMovePoint. CorrectY(1) power= %.1f",
-                      dash_power );
+                      __FILE__": doGoToMovePoint. CorrectY(1) power= %.1f dir=%.0f",
+                      dash_power, dash_dir );
         agent->debugClient().addMessage( "CorrectY(1)%.0f", dash_power );
         agent->debugClient().setTarget( move_point );
 
-        agent->doDash( dash_power );
+        agent->doDash( dash_power, dash_dir );
         agent->setNeckAction( new Neck_GoalieTurnNeck() );
     }
     else
