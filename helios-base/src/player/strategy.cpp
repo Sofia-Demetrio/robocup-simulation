@@ -638,6 +638,41 @@ Strategy::updatePosition( const WorldModel & wm )
         }
     }
 
+    // UFGD: marcacao individual no nosso campo.
+    // Quando o adversario tem a bola no nosso campo, cada defensor/meio (2 a 8)
+    // marca o atacante livre mais perto da sua posicao (ate 12 m), ficando
+    // 1.5 m entre ele e o nosso gol. Quem esta com a bola fica com a pressao.
+    if ( wm.gameMode().type() == GameMode::PlayOn
+         && wm.ball().pos().x < 0.0
+         && wm.interceptTable().opponentStep()
+            < std::min( wm.interceptTable().teammateStep(), wm.interceptTable().selfStep() ) )
+    {
+        const Vector2D our_goal( - ServerParam::i().pitchHalfLength(), 0.0 );
+        std::vector< const PlayerObject * > marcados;
+        for ( int unum = 2; unum <= 8; ++unum )
+        {
+            Vector2D & home = M_positions[unum - 1];
+            const PlayerObject * alvo = static_cast< const PlayerObject * >( 0 );
+            double melhor = 12.0;
+            for ( const PlayerObject * o : wm.opponentsFromBall() )
+            {
+                if ( ! o || o->goalie() || o->posCount() > 10 ) continue;
+                if ( o->pos().x > 5.0 ) continue;
+                if ( o->distFromBall() < 3.0 ) continue;
+                bool ja = false;
+                for ( const PlayerObject * m : marcados ) { if ( m == o ) { ja = true; break; } }
+                if ( ja ) continue;
+                const double d = o->pos().dist( home );
+                if ( d < melhor ) { melhor = d; alvo = o; }
+            }
+            if ( alvo )
+            {
+                marcados.push_back( alvo );
+                home = alvo->pos() + ( our_goal - alvo->pos() ).setLengthVector( 1.5 );
+            }
+        }
+    }
+
     M_position_types.clear();
     for ( int unum = 1; unum <= 11; ++unum )
     {
