@@ -673,6 +673,20 @@ Strategy::updatePosition( const WorldModel & wm )
         }
     }
 
+    // UFGD: ataque com gas (so com a bola nossa)
+    if ( wm.gameMode().type() == GameMode::PlayOn
+         && wm.ball().pos().x > -10.0
+         && std::min( wm.interceptTable().selfStep(), wm.interceptTable().teammateStep() )
+            < wm.interceptTable().opponentStep() )
+    {
+        const double ufgd_linha = wm.offsideLineX() - 0.5;
+        for ( int n = 8; n <= 10; ++n )
+        {
+            double ufgd_x = std::max( M_positions[n].x, wm.ball().pos().x + 8.0 );
+            ufgd_x = std::min( ufgd_x, ufgd_linha );
+            if ( ufgd_x > M_positions[n].x ) M_positions[n].x = ufgd_x;
+        }
+    }
     M_position_types.clear();
     for ( int unum = 1; unum <= 11; ++unum )
     {
@@ -1160,7 +1174,7 @@ Strategy::get_normal_dash_power( const WorldModel & wm )
     }
     // UFGD: correr no maximo quando o adversario tem a bola ou ela esta no nosso campo
     else if ( opp_min < std::min( self_min, mate_min )
-              || wm.ball().pos().x < 0.0 )
+              || wm.ball().pos().x < 0.0 || wm.self().unum() >= 9 )
     {
         dash_power = ServerParam::i().maxDashPower();
     }

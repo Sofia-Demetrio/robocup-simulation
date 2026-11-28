@@ -185,6 +185,23 @@ evaluate_state( const PredictState & state )
                   "(eval) initial value (%f)", point );
 #endif
 
+    // UFGD: bonus passe para companheiro livre
+    if ( holder_unum != state.self().unum()
+         && state.ball().pos().x > -25.0 )
+    {
+        double ufgd_min = 1000.0;
+        for ( const auto * o : state.getPlayers( new OpponentOrUnknownPlayerPredicate( state.ourSide() ) ) )
+        {
+            if ( ! o ) continue;
+            const double dd = o->pos().dist( state.ball().pos() );
+            if ( dd < ufgd_min ) ufgd_min = dd;
+        }
+        if ( ufgd_min > 5.0 )
+        {
+            point += 6.0;
+        }
+    }
+
     //
     // add bonus for goal, free situation near offside line
     //
