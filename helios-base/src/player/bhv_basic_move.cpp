@@ -78,7 +78,7 @@ Bhv_BasicMove::execute( PlayerAgent * agent )
     if ( ! wm.kickableTeammate()
          && ( self_min <= 3
               || ( self_min <= mate_min
-                   && self_min < opp_min + ( wm.ball().pos().x < 0.0 ? 6 : 6 ) /* UFGD: pressao */ )
+                   && self_min < opp_min + ( wm.ball().pos().x < 0.0 ? 6 : 8 ) /* UFGD: pressao */ )
               )
          )
     {
