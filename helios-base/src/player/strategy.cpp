@@ -632,7 +632,7 @@ Strategy::updatePosition( const WorldModel & wm )
             for ( int unum = 2; unum <= 11; ++unum )
             {
                 Vector2D & p = M_positions[unum-1];
-                p.x = std::max( -45.0, p.x - UFGD_RECUO );
+                p.x = std::max( -45.0, p.x - ( unum <= 6 ? UFGD_RECUO : ( unum <= 8 ? 4.0 : 0.0 ) ) ); // UFGD: so a defesa recua
                 p.y += ( ball_pos.y - p.y ) * UFGD_APROXIMA;
             }
         }
